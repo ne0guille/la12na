@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>La 12na, juegos</title>
+<meta name="description" content="Juegos de donas y cargadas futboleras, gratis y sin registrarse.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@500;700&family=Chango&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#12307a;--noche:#0a1c4c;--oro:#ffc91f;--rosa:#ff5c9e;--crema:#fff4dc;--tinta:#1c1a3a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--oro);color:var(--tinta);font:500 17px/1.45 Asap,system-ui,sans-serif;display:flex;flex-direction:column}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;padding:14px max(20px,3vw) 13px}
+h1{font:400 clamp(26px,3.4vw,38px)/1.05 Chango,system-ui;margin:0;color:var(--azul)}
+header p{margin:0}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);min-height:480px}
+.juego{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;color:inherit;text-decoration:none;padding:clamp(18px,3vw,40px);background:var(--azul)}
+.juego img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+.juego picture{display:contents}
+.juego:hover img{transform:scale(1.035)}
+.juego:focus-visible{outline:6px solid var(--rosa);outline-offset:-6px;z-index:1}
+.juego>h2,.juego>.pie{position:relative}
+h2{margin:0;font-weight:400;color:var(--oro);-webkit-text-stroke:14px var(--azul);paint-order:stroke fill;filter:drop-shadow(0 6px 0 var(--noche))}
+#boy img{object-position:24% 50%}
+#boy h2{font-family:Chango,system-ui;font-size:clamp(58px,8.2vw,116px);line-height:.88}
+#boy .pie{align-self:flex-end}
+#dona{border-left:8px solid var(--oro)}
+#dona img{object-position:50% 100%}
+#dona h2{font-family:"Titan One",system-ui;font-size:clamp(42px,5vw,72px);line-height:1;-webkit-text-stroke-width:11px}
+.pie{background:var(--crema);border-radius:18px;padding:16px 18px 18px;box-shadow:0 7px 0 #cda769;width:min(390px,100%)}
+.pie p{margin:0 0 6px}
+.lider{font-weight:700;min-height:1.45em}
+.jugar{display:grid;place-items:center;min-height:54px;margin-top:10px;border-radius:13px;background:var(--rosa);color:#3b0a20;font:400 21px/1 Chango,system-ui;box-shadow:0 5px 0 #b8326b}
+.juego:hover .jugar{background:#ff74ae}.juego:active .jugar{transform:translateY(4px);box-shadow:none}
+#dona .jugar{background:var(--oro);color:var(--tinta);box-shadow:0 5px 0 #b88700;font-family:"Titan One",system-ui}
+#dona:hover .jugar{background:#ffd75a}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(500px,1fr) 400px}#dona{border:0;border-top:8px solid var(--oro)}#boy img{object-position:50% 72%}#dona img{object-position:50% 60%}.pie{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>Elegí tu juego</h1><p>Gratis y sin registrarse. Todo por una dona.</p></header>
+<main>
+  <a class="juego" id="boy" href="/boy">
+    <picture><source media="(max-width:760px)" srcset="/boy-alto.webp"><img src="/boy.webp" alt=""></picture>
+    <h2>12na<br>Boy</h2>
+    <div class="pie"><p>Repartí una docena en bici por La Boca, esquivá lo que hay en el piso y saltá el tren.</p><p class="lider" id="l-boy"></p><span class="jugar">Jugar</span></div>
+  </a>
+  <a class="juego" id="dona" href="/dona">
+    <img src="/dona.webp" alt="">
+    <h2>La 12...na</h2>
+    <div class="pie"><p>Hay partido, pero la tribuna vino por las donas. Vendelas antes de que se enojen.</p><p class="lider" id="l-dona"></p><span class="jugar">Jugar</span></div>
+  </a>
+</main>
+<script>
+{
+// Quién va primero en cada ranking. Si la API no responde, la línea queda vacía.
+const n=x=>Number(x).toLocaleString('es-AR');
+const lider=async(id,ruta,texto)=>{try{const r=await fetch('/api/'+ruta,{signal:AbortSignal.timeout(8000)}),[p]=(await r.json()).ranking;if(p)document.getElementById(id).textContent=texto(p)}catch{}};
+lider('l-boy','juegos/ranking?juego=boy',p=>`Va ganando ${p.nombre}, con ${n(p.puntos)} puntos`);
+lider('l-dona','ranking',p=>`Va ganando ${p.nombre}, con ${n(p.donas)} donas`);
+// Visitas (Vercel Web Analytics), solo en el sitio publicado.
+if(/(^|\.)(la12na\.xyz|vercel\.app)$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const v=document.createElement('script');v.defer=true;v.src='/_vercel/insights/script.js';document.head.append(v)}
+}
+</script>
+</body>
+</html>

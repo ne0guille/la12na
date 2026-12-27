@@ -1,0 +1,11 @@
+{
+  "name": "la12na",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "test": "node pruebas/api.mjs"
+  },
+  "dependencies": { "pg": "^8.23.1" },
+  "devDependencies": { "@electric-sql/pglite": "^0.3.0", "@electric-sql/pglite-socket": "^0.0.20" }
+}
