@@ -19,7 +19,7 @@ header p{margin:0}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);min-height:480px}
 .juego{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;color:inherit;text-decoration:none;padding:clamp(18px,3vw,40px);background:var(--azul)}
 .juego img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
-.juego picture{display:contents}
+.juego picture{display:contents}.juego source{display:none}
 .juego:hover img{transform:scale(1.035)}
 .juego:focus-visible{outline:6px solid var(--rosa);outline-offset:-6px;z-index:1}
 .juego>h2,.juego>.pie{position:relative}
